@@ -91,8 +91,15 @@ Satır sayısı yetenek ölçüsü değil; sadece son bir yılda nerede zaman ge
 | **XAML** | WPF arayüzleri | 3.500 satır |
 | **CUDA** | Stonefish çekirdekleri | 700 satır |
 
+Bunlar son bir yılın sayıları. Daha önce **C, C++, Ruby, Swift, JavaScript, Java, Go ve
+PHP** ile de çalıştım; her birinde ne kadar derin olduğum sorulursa dürüst cevap "işi
+bitirecek kadar" olur.
+
 Kendimi en rahat hissettiğim üçlü **C#, Rust ve PowerShell**. Bunu "uzmanım" diye
 yazmıyorum; o üçünde başkasının okuyabileceği kod bıraktığımı düşünüyorum, o kadar.
+
+İflah olmaz bir Linux kullanıcısıyım — buna rağmen son bir yıl Windows'un ağ katmanında
+geçti. Sanırım ikisi birbirini açıklıyor.
 
 ## Henüz bilmediklerim
 

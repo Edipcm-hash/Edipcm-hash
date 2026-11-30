@@ -91,9 +91,16 @@ Line counts are not a measure of skill; they only show where the last year went.
 | **XAML** | WPF interfaces | 3,500 lines |
 | **CUDA** | Stonefish kernels | 700 lines |
 
+Those are the numbers for the last year. Before that I worked in **C, C++, Ruby, Swift,
+JavaScript, Java, Go and PHP**; asked how deep I am in any of them, the honest answer is
+"deep enough to finish the job".
+
 The three I am most comfortable in are **C#, Rust and PowerShell**. I am not writing
 "expert" to be modest; I mean that I have left code in those three that someone else could
 read, and that is as far as I would claim.
+
+I am also an incurable Linux user — which makes it a little odd that the last year went
+into Windows networking. The two explain each other, I think.
 
 ## What I do not know yet
 
