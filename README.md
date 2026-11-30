@@ -2,111 +2,125 @@
 
 # Edip
 
-**I build the layer underneath.**
+I write code. Mostly I stay near the bottom layers, because that is where I can still see
+what is happening.
 
-Rust and CUDA when the result has to be exact. C# and Windows internals when it has to
-be invisible.
-
-`İzmir, Türkiye` · fourteen years of code, no CS degree, no bootcamp
+`İzmir, Türkiye` · fourteen years · no CS degree · no bootcamp
 
 ---
 
-There are two kinds of programmers: the ones who trust the abstraction, and the ones who
-end up reading its source at midnight. I am the second kind. It has cost me five months
-at a time.
+For a long time I measured progress by *"it runs"*. Then I noticed that running says
+nothing on its own; the question is how well it runs. Learning that took years and I still
+forget it sometimes.
 
-For years I measured progress by *"it runs"*. That is the least interesting sentence you
-can say about software. The interesting ones start with a number.
+I no longer believe in two kinds of programmers. Speaking only for myself: it bothers me to
+put something on top of a layer I do not understand. So I either read its source or take
+the layer out and replace it. Neither is always a good idea.
 
-## The same problem twice
+## Projects
 
-Two projects have eaten most of the last year, and on the surface they share nothing: one
-trains a language model, the other smuggles a chat app through a hostile network.
+All four came out of the same irritation: there should be nothing left to hide behind.
 
-They are the same problem. I want the version of a system that has nothing to hide
-behind — no framework standing in for understanding, no VPS standing in for a route, no
-layer I cannot open when it misbehaves.
+| Project | What it does | Languages |
+|---|---|---|
+| [Stonefish](https://github.com/Edipcm-hash/stonefish) | A language model written from scratch, zero dependencies | Rust, CUDA |
+| [WarpCord](https://github.com/Edipcm-hash/warpcord) | Tunnels Discord traffic and nothing else | C#, PowerShell, Kotlin |
+| [NestOfNET](https://github.com/Edipcm-hash/NestOfNET) | WarpCord + NetCord merged into one tunnel | C#, PowerShell |
+| [netcord](https://github.com/Edipcm-hash/netcord) | Tunnels the default browser and nothing else | C#, PowerShell |
 
-## Selected work
+### Stonefish — a language model from scratch
 
-### [Stonefish](https://github.com/Edipcm-hash/stonefish) — a language model with an empty dependency tree
-
-222,331,904 parameters. 2,047,457,313 training tokens. Zero dependencies.
+222 million parameters, 2.05 billion tokens, zero dependencies. `cargo tree` prints one
+line.
 
 ```console
 $ cargo tree
 stonefish_ai v1.0.0
 ```
 
-That is the whole tree. No PyTorch, no `candle`, no `cudarc` — the CUDA driver is loaded
-at runtime through the operating system's own loader, because I wanted to know what the
-frameworks had been doing for me. Hand-written autograd, byte-level BPE,
-RoPE/RMSNorm/SwiGLU. Five months: 10,328 lines of Rust, 711 of CUDA, 1,415 of FFI.
+Hand-written autograd, byte-level BPE, RoPE/RMSNorm/SwiGLU; the CUDA driver is opened
+through the operating system's own loader. It took five months, and most of that time I did
+not fully know what I was doing — I found the next step by trying it.
 
-It is not an assistant. It continues English text and invents facts fluently; saying so on
-the first screen was part of the work. What I can defend is the measurement: **BPC 0.6064**
-on held-out data against a random baseline of 2.909, PyTorch parity within **1.8e-05** on
-identical weights and batches, **10,772 tok/s** on one RTX 5070, 75 tests — 32 of them
-numerical gradient checks.
+What remains is the measurement: **BPC 0.6064** on held-out data (random baseline 2.909),
+**1.8e-05** away from a PyTorch reference on the same weights, **10,772 tok/s** on one RTX
+5070, 75 tests. It is not an assistant; it continues text and invents facts. I put that on
+the first screen so nobody would be disappointed later.
 
-[English](https://github.com/Edipcm-hash/stonefish/blob/main/README-Eng.md) ·
-[Türkçe](https://github.com/Edipcm-hash/stonefish/blob/main/README-Tr.md)
+### WarpCord — a tunnel for one application
 
-### [WarpCord](https://github.com/Edipcm-hash/warpcord) — a tunnel that only knows one word
+Discord is blocked where I live. The usual answer is a VPN that routes the whole machine
+through another country; I wanted to take out that one application's traffic and leave
+everything else on the normal line.
 
-Discord is blocked where I live: DNS poisoning plus SNI filtering. The usual answer is a
-VPN that routes the entire machine through another country. I wanted the opposite — one
-application, one destination, everything else untouched.
+There are two engines, and which one runs is decided by measurement: Cloudflare WARP if the
+line carries it, TLS-record splitting if it does not. On Superonline, same request: direct
+**>20 s**, naive fragmentation **141 ms**, WARP **3000 ms**, the DPI path **84 ms**.
 
-Two engines, chosen by measurement rather than belief. **WARP** when the line carries
-Cloudflare's tunnel; **TLS-record splitting** when WARP itself is filtered, because DPI
-cannot read a hostname that never appears in a single record. No VPS, no account, no
-driver in the second mode.
+That table is my measurement; another line may give other numbers. The rest of the code —
+the guardian that repairs every five minutes, the UAC handling, the poisoned-DNS check —
+exists so the table still holds on machines I do not control.
 
-On Superonline, with the same request: direct **>20 s**, naive fragmentation **141 ms**,
-WARP **3000 ms**, the DPI path **84 ms**. That table is the project. Everything else —
-the guardian that repairs every five minutes, the UAC dance, the poisoned-DNS detection —
-exists to make the table true on a machine I do not control.
+### NestOfNET — one tunnel to carry them all
 
-### [NestOfNET](https://github.com/Edipcm-hash/NestOfNET) — one tunnel to carry them all
+WarpCord and NetCord did the same job twice and could not run together, so I merged them
+into one scope model: Discord, the browser and whatever else you add share a tunnel; the
+rest stays on the normal line.
 
-WarpCord and netcord solved the same problem twice and could not run together, so I merged
-them into a single scope model: Discord, the default browser, and whatever else you add
-share one tunnel; the rest stays on the normal line.
+The real work was not the interface; it was turning a pile of PowerShell into a compiled C#
+supervisor. Status arrives in under 5 ms instead of 300–900, UAC is asked once instead of
+per action, a dead engine is back within two seconds. Engine tests 72/72, interface 29/29 —
+on my machine.
 
-The interesting part is not the UI. It is **NestCore**, a compiled C# supervisor that
-replaced a pile of PowerShell: status in under 5 ms instead of 300–900, UAC once instead of
-per action, a two-second watch that restarts a dead engine, and a five-minute guard behind
-that. Engine self-test **72/72**, interface **29/29** — and when I killed `sing-box` on
-purpose, the tunnel was back before the next second ended and the event was in the log.
-
-### [netcord](https://github.com/Edipcm-hash/netcord) — the browser-only case
+### netcord — the browser-only case
 
 The smallest of the family: tunnel only the default browser, one click, no system-wide
-routing. It exists because sometimes the only thing you need is a working tab.
+routing. Sometimes the only thing you need is a working tab.
 
-## What I don't do
+## Languages
 
-- Ship a demo without a number.
-- Add a dependency to avoid reading a specification.
-- Call something "production-ready" because it survived one run.
-- Write a README that hides the limitation on page three.
+Line counts are not a measure of skill; they only show where the last year went.
+
+| Language | Where I used it | Roughly |
+|---|---|---|
+| **C#** | NestOfNET engine, WarpCord/NetCord interfaces | 27,000 lines |
+| **Rust** | Stonefish — autograd, transformer, tokenizer | 12,800 lines |
+| **PowerShell** | Installers, guardian, diagnostics | 10,300 lines |
+| **Kotlin** | WarpCord for Android | 4,500 lines |
+| **Python** | Measurement and audit tools (not product code) | 3,700 lines |
+| **XAML** | WPF interfaces | 3,500 lines |
+| **CUDA** | Stonefish kernels | 700 lines |
+
+The three I am most comfortable in are **C#, Rust and PowerShell**. I am not writing
+"expert" to be modest; I mean that I have left code in those three that someone else could
+read, and that is as far as I would claim.
+
+## What I do not know yet
+
+- **Mathematics.** I still study linear algebra from books; I verify derivatives in code,
+  not in my head.
+- **CUDA.** I learned it for one project. I can write kernels, but my performance intuition
+  is weak — I measure instead of guessing.
+- **Kotlin and Android.** The Android app was new ground for me; I am still learning
+  something on every screen.
+- **Scale.** Nothing I have written has served a thousand users at once. Anything I said
+  about that would be a guess.
+- **Delivery and process.** CI, signing, release management — this is where I make the most
+  mistakes.
 
 ## How I work
 
 - **Read the output.** A green check mark is not evidence; the printed number is.
-- **Measure before optimising.** My guess about where the time goes is wrong surprisingly
-  often.
-- **Fewer dependencies is a feature.** Every one you add is code you did not write, cannot
-  fix, and will still be debugging in five years.
+- **Measure before optimising.** My guess about where the time goes is wrong often enough.
+- **Fewer dependencies is a good thing.** Every one is code you did not write, cannot fix,
+  and will still be debugging years later.
 - **"It works on my machine" is not a claim, it is an apology.**
 
 ## Now
 
-- `bf16` and gradient checkpointing — the honest path to a ~400M model on the same 12 GB
-  card.
+- `bf16` and gradient checkpointing — a ~400M model on the same 12 GB card.
 - A from-scratch Turkish language model, with a browser demo.
-- Reading more source code than I write. Still the fastest way to learn.
+- Reading more source code than I write.
 
 ## Elsewhere
 
