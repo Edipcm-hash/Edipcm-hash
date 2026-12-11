@@ -19,7 +19,7 @@ katmanı kaldırıp yerine koyuyorum. İkisi de her zaman iyi fikir olmuyor.
 
 ## Projeler
 
-Beşi de aynı rahatsızlıktan çıktı: ortada, arkasına saklanılacak bir katman kalmasın.
+Altısı da aynı rahatsızlıktan çıktı: ortada, arkasına saklanılacak bir katman kalmasın.
 
 | Proje | Ne yapıyor | Diller |
 |---|---|---|
@@ -27,6 +27,7 @@ Beşi de aynı rahatsızlıktan çıktı: ortada, arkasına saklanılacak bir ka
 | [Stonefish](https://github.com/Edipcm-hash/stonefish) | Sıfırdan yazılmış dil modeli, bağımlılıksız | Rust, CUDA |
 | [WarpCord](https://github.com/Edipcm-hash/warpcord) | Yalnızca Discord trafiğini tüneller | C#, PowerShell, Kotlin |
 | [NestOfNET](https://github.com/Edipcm-hash/NestOfNET) | WarpCord + NetCord, tek tünelde birleşik | C#, PowerShell |
+| [Cable Engine](https://github.com/Edipcm-hash/cable-engine) | Sıfırdan yazılmış Windows tünel motoru: WireGuard, TUN, TCP yığını, DNS ve TLS parçalayıcı | C# |
 | [netcord](https://github.com/Edipcm-hash/netcord) | Yalnızca varsayılan tarayıcıyı tüneller | C#, PowerShell |
 
 ### Stonefish — sıfırdan bir dil modeli
