@@ -19,10 +19,11 @@ the layer out and replace it. Neither is always a good idea.
 
 ## Projects
 
-All four came out of the same irritation: there should be nothing left to hide behind.
+All five came out of the same irritation: there should be nothing left to hide behind.
 
 | Project | What it does | Languages |
 |---|---|---|
+| [WYRM OS](https://github.com/Edipcm-hash/wyrm-os) | An offline hacker simulation with a story, choices and consequences | JavaScript, HTML/CSS |
 | [Stonefish](https://github.com/Edipcm-hash/stonefish) | A language model written from scratch, zero dependencies | Rust, CUDA |
 | [WarpCord](https://github.com/Edipcm-hash/warpcord) | Tunnels Discord traffic and nothing else | C#, PowerShell, Kotlin |
 | [NestOfNET](https://github.com/Edipcm-hash/NestOfNET) | WarpCord + NetCord merged into one tunnel | C#, PowerShell |
@@ -76,6 +77,23 @@ on my machine.
 
 The smallest of the family: tunnel only the default browser, one click, no system-wide
 routing. Sometimes the only thing you need is a working tab.
+
+
+### WYRM OS — an offline hacker simulation
+
+A fictional operating system that boots, drops you on a desktop and hands you contracts
+against imaginary companies. It never makes a network request: no accounts, no telemetry,
+no permissions.
+
+v6 is built around consequence: nine operations with three approaches each, sixty
+storylets, district control, crew assignment, a court system, and three branch points in
+the story. The Android APK is 300 KB; the Windows build is Electron.
+
+![WYRM OS](https://raw.githubusercontent.com/Edipcm-hash/wyrm-os/main/docs/screenshots/ops-v6.png)
+
+[Repository](https://github.com/Edipcm-hash/wyrm-os) ·
+[Release](https://github.com/Edipcm-hash/wyrm-os/releases/latest) ·
+`Android` · `Windows`
 
 ## Languages
 
