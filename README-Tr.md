@@ -19,10 +19,11 @@ katmanı kaldırıp yerine koyuyorum. İkisi de her zaman iyi fikir olmuyor.
 
 ## Projeler
 
-Dördü de aynı rahatsızlıktan çıktı: ortada, arkasına saklanılacak bir katman kalmasın.
+Beşi de aynı rahatsızlıktan çıktı: ortada, arkasına saklanılacak bir katman kalmasın.
 
 | Proje | Ne yapıyor | Diller |
 |---|---|---|
+| [WYRM OS](https://github.com/Edipcm-hash/wyrm-os) | Hikâye, seçim ve sonuç üzerine çevrimdışı hacker simülasyonu | JavaScript, HTML/CSS |
 | [Stonefish](https://github.com/Edipcm-hash/stonefish) | Sıfırdan yazılmış dil modeli, bağımlılıksız | Rust, CUDA |
 | [WarpCord](https://github.com/Edipcm-hash/warpcord) | Yalnızca Discord trafiğini tüneller | C#, PowerShell, Kotlin |
 | [NestOfNET](https://github.com/Edipcm-hash/NestOfNET) | WarpCord + NetCord, tek tünelde birleşik | C#, PowerShell |
@@ -76,6 +77,22 @@ benim makinemde aldığım sonuçlar.
 
 Ailenin en küçüğü: yalnızca varsayılan tarayıcıyı tüneller, tek tık, sistem geneli
 yönlendirme yok. Bazen ihtiyacın olan tek şey çalışan bir sekme.
+
+
+### WYRM OS — çevrimdışı hacker simülasyonu
+
+Kurgusal bir işletim sistemi gibi açılıyor, masaüstüne bırakıyor ve hayali şirketlere karşı
+sözleşmeler veriyor. Tek bir ağ isteği yapmıyor: hesap yok, telemetri yok, izin yok.
+
+v6 sonuç üzerine kurulu: her biri üç yaklaşımlı dokuz operasyon, altmış storylet, bölge
+kontrolü, ekip ataması, mahkeme sistemi ve hikâyede üç dallanma noktası. Android APK 300 KB;
+Windows sürümü Electron.
+
+![WYRM OS](https://raw.githubusercontent.com/Edipcm-hash/wyrm-os/main/docs/screenshots/ops-v6.png)
+
+[Depo](https://github.com/Edipcm-hash/wyrm-os) ·
+[Sürüm](https://github.com/Edipcm-hash/wyrm-os/releases/latest) ·
+`Android` · `Windows`
 
 ## Diller
 
