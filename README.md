@@ -19,7 +19,7 @@ the layer out and replace it. Neither is always a good idea.
 
 ## Projects
 
-All five came out of the same irritation: there should be nothing left to hide behind.
+All six came out of the same irritation: there should be nothing left to hide behind.
 
 | Project | What it does | Languages |
 |---|---|---|
@@ -27,6 +27,7 @@ All five came out of the same irritation: there should be nothing left to hide b
 | [Stonefish](https://github.com/Edipcm-hash/stonefish) | A language model written from scratch, zero dependencies | Rust, CUDA |
 | [WarpCord](https://github.com/Edipcm-hash/warpcord) | Tunnels Discord traffic and nothing else | C#, PowerShell, Kotlin |
 | [NestOfNET](https://github.com/Edipcm-hash/NestOfNET) | WarpCord + NetCord merged into one tunnel | C#, PowerShell |
+| [Cable Engine](https://github.com/Edipcm-hash/cable-engine) | A Windows tunnel engine written from scratch: WireGuard, TUN, TCP stack, DNS and TLS fragmenter | C# |
 | [netcord](https://github.com/Edipcm-hash/netcord) | Tunnels the default browser and nothing else | C#, PowerShell |
 
 ### Stonefish — a language model from scratch
@@ -72,6 +73,12 @@ The real work was not the interface; it was turning a pile of PowerShell into a 
 supervisor. Status arrives in under 5 ms instead of 300–900, UAC is asked once instead of
 per action, a dead engine is back within two seconds. Engine tests 72/72, interface 29/29 —
 on my machine.
+
+### Cable Engine — the engine underneath
+
+NestOfNET used to drive sing-box. Cable Engine replaces it with a C# tunnel stack written
+from scratch: WireGuard handshake, TUN adapter, a small TCP stack, DNS handling and TLS
+fragmentation. The pieces NestOfNET depends on are now code I can read and fix.
 
 ### netcord — the browser-only case
 
