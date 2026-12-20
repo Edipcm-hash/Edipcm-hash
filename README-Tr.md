@@ -1,150 +1,138 @@
-**Türkçe** · [English](README.md)
+<div align="center">
+  <img src="assets/hero-tr.gif" alt="Edip — tüneller, motorlar, dil modelleri, kasalar, dünyalar" width="100%">
+</div>
 
-# Edip
+<p align="center">
+  <b>Türkçe</b> · <a href="README.md">English</a> · <a href="HAKKIMDA.md">uzun anlatım</a>
+</p>
 
-Kod yazıyorum. Çoğunlukla alttaki katmanlarda kalıyorum, çünkü orada ne olup bittiğini
-anlayabiliyorum.
+<h3 align="center">Bağımlı olduğum katmanları kendim yazıyorum — soketten yukarı.</h3>
 
-`İzmir, Türkiye` · on dört yıl · bilgisayar mühendisliği diploması yok · bootcamp yok
+<p align="center">
+  <code>İzmir, Türkiye</code> · <code>C#</code> · <code>Rust</code> · <code>Kotlin</code> · <code>CUDA</code>
+</p>
+
+Ben **Edip**. Tüneller, motorlar, dil modelleri ve küçük dünyalar yazıyorum: hep sıfırdan, az
+bağımlılıkla, ölçülmüş sayılarla, kaynağını okuyamadığım bir katman bırakmadan. Aşağıdakilerin
+hepsi benim — tel formatından pencereye kadar.
+
+<div align="center">
+  <img src="assets/terminal.gif" alt="terminal: cargo tree, cable.exe --selftest, cargo test" width="620">
+</div>
 
 ---
 
-Yıllarca ilerlemeyi "çalışıyor" diye ölçtüm. Sonra çalışmanın tek başına bir şey
-söylemediğini fark ettim: asıl soru ne kadar iyi çalıştığı. Bunu öğrenmek zaman aldı ve
-hâlâ ara sıra unutuyorum.
-
-Artık iki tür programcı olduğuna inanmıyorum. Kendi adıma söyleyebileceğim şu: anlamadığım
-bir katmanın üstüne bir şey koymak beni rahatsız ediyor. Ya kaynağını okuyorum ya da o
-katmanı kaldırıp yerine koyuyorum. İkisi de her zaman iyi fikir olmuyor.
-
 ## Projeler
 
-Altısı da aynı rahatsızlıktan çıktı: ortada, arkasına saklanılacak bir katman kalmasın.
+<table>
+<tr>
+<td width="50%" valign="top">
+  <a href="https://github.com/Edipcm-hash/cable-engine"><img src="assets/cards/cable-engine.png" alt="Cable Engine" width="100%"></a>
+  <h3>Cable Engine</h3>
+  <p><b>C# · MIT · v2.0.0</b><br>
+  Sıfırdan yazılmış Windows tünel motoru: kendi WireGuard'ı, TUN adaptörü, TCP yığını, DoH
+  çözümleyicisi ve TLS parçalayıcısı. 2.0 ile SOCKS5 / HTTP CONNECT / VLESS çıkışları, yedek
+  zinciri, IPv6 ve fail-closed kill switch. NestOfNET içinde sing-box'ın yerini alır.</p>
+  <p><a href="https://github.com/Edipcm-hash/cable-engine">Depo</a> · <a href="https://github.com/Edipcm-hash/cable-engine/blob/main/docs/KULLANIM.md">Kılavuz</a></p>
+</td>
+<td width="50%" valign="top">
+  <a href="https://github.com/Edipcm-hash/NestOfNET"><img src="assets/cards/nestofnet.png" alt="NestOfNET" width="100%"></a>
+  <h3>NestOfNET</h3>
+  <p><b>C# · WPF · Windows servisi</b><br>
+  Windows için bölünmüş tünel: Discord, tarayıcı ve seçtiğin uygulamalar tek tüneli paylaşır;
+  geri kalan her şey gerçek hatta kalır. Profiller ve zamanlamalar, kill switch, aurora arayüzü —
+  motor Cable Engine.</p>
+  <p><a href="https://github.com/Edipcm-hash/NestOfNET">Depo</a> · <a href="https://github.com/Edipcm-hash/NestOfNET/releases/latest">İndir</a></p>
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+  <a href="https://github.com/Edipcm-hash/stonefish"><img src="assets/cards/stonefish.png" alt="Stonefish" width="100%"></a>
+  <h3>Stonefish</h3>
+  <p><b>Rust · CUDA · sıfır bağımlılık</b><br>
+  Sıfırdan yazılmış dil modeli: elle yazılmış autograd, byte-level BPE, kendi CUDA yükleyicisi.
+  222 milyon parametre, 2,05 milyar token, tek RTX 5070'te 10.772 tok/s, 75 test.</p>
+  <p><a href="https://github.com/Edipcm-hash/stonefish">Depo</a> · <a href="https://github.com/Edipcm-hash/stonefish/blob/main/README-Tr.md">Belgeler</a></p>
+</td>
+<td width="50%" valign="top">
+  <a href="https://github.com/Edipcm-hash/sable"><img src="assets/cards/sable.png" alt="Sable" width="100%"></a>
+  <h3>Sable</h3>
+  <p><b>Rust · hibrit post-kuantum · alfa</b><br>
+  Hibrit post-kuantum ilkellerle dosya şifreleme: X25519 + ML-KEM-768, AES-256-GCM parçalar,
+  isteğe bağlı Ed25519 + ML-DSA-65 imza. <b>Alfa, denetlenmedi</b> — gerçek sırlar için henüz
+  kullanma.</p>
+  <p><a href="https://github.com/Edipcm-hash/sable">Depo</a> · <a href="https://github.com/Edipcm-hash/sable/blob/main/README.tr.md">Belgeler</a></p>
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+  <a href="https://github.com/Edipcm-hash/digcastle"><img src="assets/cards/digcastle.png" alt="DigCastle" width="100%"></a>
+  <h3>DigCastle</h3>
+  <p><b>Rust · Windows / macOS / Linux</b><br>
+  Yerel-öncelikli post-kuantum dosya kasası ve salt-okunur sistem güvenlik denetleyicisi. Hibrit
+  X25519 + ML-KEM-768, Argon2id, kilitli bellek tamponları. Bulut yok, hesap yok, telemetri yok.</p>
+  <p><a href="https://github.com/Edipcm-hash/digcastle">Depo</a> · <a href="https://github.com/Edipcm-hash/digcastle/releases/latest">İndir</a></p>
+</td>
+<td width="50%" valign="top">
+  <a href="https://github.com/Edipcm-hash/wlan-mask"><img src="assets/cards/wlan-mask.png" alt="W-Lan//Mask" width="100%"></a>
+  <h3>W-Lan//Mask</h3>
+  <p><b>Kotlin · Android 8+ · GPL-3.0</b><br>
+  Telefonda çalışan gizlilik tüneli, root yok: TLS ClientHello'yu bölerek cihazda DPI atlatma,
+  şifreli DNS, DNS katmanında reklam engelleme ve akış başına UDP relay. Sunucu yok, telemetri
+  yok.</p>
+  <p><a href="https://github.com/Edipcm-hash/wlan-mask">Depo</a> · <a href="https://github.com/Edipcm-hash/wlan-mask/releases/latest">APK indir</a></p>
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+  <a href="https://github.com/Edipcm-hash/wyrm-os"><img src="assets/cards/wyrm-os.png" alt="WYRM OS" width="100%"></a>
+  <h3>WYRM OS</h3>
+  <p><b>JavaScript · çevrimdışı · Android + Windows</b><br>
+  Hikâye, seçim ve sonuç üzerine çevrimdışı hacker simülasyonu: 9 operasyon, 60 storylet, mahkeme,
+  ekipler ve bölge kontrolü. Ağ isteği yok, hesap yok, izin yok.</p>
+  <p><a href="https://github.com/Edipcm-hash/wyrm-os">Depo</a> · <a href="https://github.com/Edipcm-hash/wyrm-os/releases/latest">İndir</a></p>
+</td>
+<td width="50%" valign="top">
+  <h3 align="left">Bunlardan önce</h3>
+  <p><b>WarpCord</b> ve <b>NetCord</b> önceki projelerdi: biri yalnız Discord'u, diğeri yalnız
+  varsayılan tarayıcıyı tünellerdi. 2026'da NestOfNET'te birleştiler; kayıt için duruyorlar.</p>
+  <p><a href="https://github.com/Edipcm-hash/warpcord">WarpCord</a> · <a href="https://github.com/Edipcm-hash/netcord">NetCord</a></p>
+  <h3 align="left">Başka yerde</h3>
+  <p>Sosyal medyada yokum. Bir şey soracaksan issue aç — okurum.</p>
+</td>
+</tr>
+</table>
 
-| Proje | Ne yapıyor | Diller |
-|---|---|---|
-| [WYRM OS](https://github.com/Edipcm-hash/wyrm-os) | Hikâye, seçim ve sonuç üzerine çevrimdışı hacker simülasyonu | JavaScript, HTML/CSS |
-| [Stonefish](https://github.com/Edipcm-hash/stonefish) | Sıfırdan yazılmış dil modeli, bağımlılıksız | Rust, CUDA |
-| [WarpCord](https://github.com/Edipcm-hash/warpcord) | Yalnızca Discord trafiğini tüneller | C#, PowerShell, Kotlin |
-| [NestOfNET](https://github.com/Edipcm-hash/NestOfNET) | WarpCord + NetCord, tek tünelde birleşik | C#, PowerShell |
-| [Cable Engine](https://github.com/Edipcm-hash/cable-engine) | Sıfırdan yazılmış Windows tünel motoru: WireGuard, TUN, TCP yığını, DNS ve TLS parçalayıcı | C# |
-| [netcord](https://github.com/Edipcm-hash/netcord) | Yalnızca varsayılan tarayıcıyı tüneller | C#, PowerShell |
+---
 
-### Stonefish — sıfırdan bir dil modeli
+## Araç kutusu
 
-222 milyon parametre, 2,05 milyar token, sıfır bağımlılık. `cargo tree` tek satır
-döndürüyor.
-
-```console
-$ cargo tree
-stonefish_ai v1.0.0
-```
-
-Elle yazılmış autograd, byte-level BPE, RoPE/RMSNorm/SwiGLU; CUDA sürücüsü işletim
-sisteminin kendi yükleyicisiyle açılıyor. Beş ay sürdü ve çoğu zaman ne yaptığımı tam
-bilmiyordum — bir sonraki adımı deneyerek buldum.
-
-Geriye kalan ölçüm: held-out veride **BPC 0.6064** (rastgele taban 2.909), aynı ağırlıklarla
-PyTorch'a karşı **1.8e-05** fark, tek bir RTX 5070'de **10.772 tok/s**, 75 test. Model bir
-asistan değil; metni sürdürüyor ve uyduruyor. Bunu ilk ekranda yazdım ki kimse sonradan
-hayal kırıklığına uğramasın.
-
-### WarpCord — tek uygulama için tünel
-
-Yaşadığım yerde Discord engelli. Herkesin cevabı bütün makineyi başka bir ülkeden geçiren
-bir VPN; ben yalnızca o uygulamanın trafiğini çıkarmak istedim, gerisi normal hattında
-kalsın diye.
-
-İki motor var ve hangisinin çalıştığı ölçümle seçiliyor: hat Cloudflare WARP'ı taşıyorsa
-WARP, taşımıyorsa TLS kaydı parçalama. Aynı istekte Superonline'da: doğrudan **>20 sn**,
-saf parçalama **141 ms**, WARP **3000 ms**, DPI yolu **84 ms**.
-
-Bu tablo benim ölçümüm; başka bir hatta başka bir sayı çıkabilir. Kodun geri kalanı — beş
-dakikada bir onaran koruyucu, UAC, zehirli DNS kontrolü — o tablonun benim kontrolümde
-olmayan makinelerde de tutması için var.
-
-### NestOfNET — hepsini taşıyan tek tünel
-
-WarpCord ve NetCord aynı işi iki kere yapıyordu ve birlikte çalışamıyorlardı; ikisini tek
-kapsam modelinde birleştirdim. Discord, tarayıcı ve eklediğin uygulamalar tek tünelden
-geçiyor, geri kalan normal hatta kalıyor.
-
-Asıl iş arayüz değildi: PowerShell yığınını derlenmiş bir C# gözcüye çevirmek. Durum
-300–900 ms yerine 5 ms'nin altında geliyor, UAC her işlemde değil bir kere soruluyor,
-ölen motor iki saniye içinde ayağa kalkıyor. Motor testi 72/72, arayüz 29/29 — ama bunlar
-benim makinemde aldığım sonuçlar.
-
-### netcord — sadece tarayıcı meselesi
-
-Ailenin en küçüğü: yalnızca varsayılan tarayıcıyı tüneller, tek tık, sistem geneli
-yönlendirme yok. Bazen ihtiyacın olan tek şey çalışan bir sekme.
-
-
-### WYRM OS — çevrimdışı hacker simülasyonu
-
-Kurgusal bir işletim sistemi gibi açılıyor, masaüstüne bırakıyor ve hayali şirketlere karşı
-sözleşmeler veriyor. Tek bir ağ isteği yapmıyor: hesap yok, telemetri yok, izin yok.
-
-v6 sonuç üzerine kurulu: her biri üç yaklaşımlı dokuz operasyon, altmış storylet, bölge
-kontrolü, ekip ataması, mahkeme sistemi ve hikâyede üç dallanma noktası. Android APK 300 KB;
-Windows sürümü Electron.
-
-![WYRM OS](https://raw.githubusercontent.com/Edipcm-hash/wyrm-os/main/docs/screenshots/ops-v6.png)
-
-[Depo](https://github.com/Edipcm-hash/wyrm-os) ·
-[Sürüm](https://github.com/Edipcm-hash/wyrm-os/releases/latest) ·
-`Android` · `Windows`
-
-## Diller
-
-Satır sayısı yetenek ölçüsü değil; sadece son bir yılda nerede zaman geçirdiğimi gösteriyor.
-
-| Dil | Nerede kullandım | Yaklaşık |
-|---|---|---|
-| **C#** | NestOfNET motoru, WarpCord/NetCord arayüzleri | 27.000 satır |
-| **Rust** | Stonefish — autograd, transformer, tokenizer | 12.800 satır |
-| **PowerShell** | Kurulum, gözcü, tanılama betikleri | 10.300 satır |
-| **Kotlin** | WarpCord Android uygulaması | 4.500 satır |
-| **Python** | Ölçüm ve denetim araçları (ürün kodu değil) | 3.700 satır |
-| **XAML** | WPF arayüzleri | 3.500 satır |
-| **CUDA** | Stonefish çekirdekleri | 700 satır |
-
-Bunlar son bir yılın sayıları. Daha önce **C, C++, Ruby, Swift, JavaScript, Java, Go ve
-PHP** ile de çalıştım; her birinde ne kadar derin olduğum sorulursa dürüst cevap "işi
-bitirecek kadar" olur.
-
-Kendimi en rahat hissettiğim üçlü **C#, Rust ve PowerShell**. Bunu "uzmanım" diye
-yazmıyorum; o üçünde başkasının okuyabileceği kod bıraktığımı düşünüyorum, o kadar.
-
-İflah olmaz bir Linux kullanıcısıyım — buna rağmen son bir yıl Windows'un ağ katmanında
-geçti. Sanırım ikisi birbirini açıklıyor.
-
-## Henüz bilmediklerim
-
-- **Matematik.** Lineer cebiri hâlâ kitaptan çalışıyorum; türevleri kodda doğruluyorum,
-  kafamdan değil.
-- **CUDA.** Tek proje için öğrendim. Çekirdek yazabiliyorum, ama performans sezgim zayıf —
-  ölçmeden tahmin etmiyorum.
-- **Kotlin ve Android.** WarpCord Android benim için yeni bir alandı; hâlâ her ekranda
-  bir şey öğreniyorum.
-- **Ölçek.** Yazdığım hiçbir şey aynı anda bin kullanıcıya hizmet etmedi. Bu konuda
-  söyleyeceğim her şey tahmin olur.
-- **Dağıtım ve süreç.** CI, imzalama, sürüm yönetimi — en çok hata yaptığım yer burası.
+![C#](https://img.shields.io/badge/C%23-512BD4?style=for-the-badge&logo=dotnet&logoColor=white)
+![Rust](https://img.shields.io/badge/Rust-000000?style=for-the-badge&logo=rust&logoColor=white)
+![Kotlin](https://img.shields.io/badge/Kotlin-7F52FF?style=for-the-badge&logo=kotlin&logoColor=white)
+![CUDA](https://img.shields.io/badge/CUDA-76B900?style=for-the-badge&logo=nvidia&logoColor=white)
+![PowerShell](https://img.shields.io/badge/PowerShell-5391FE?style=for-the-badge&logo=powershell&logoColor=white)
+![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)
+![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)
 
 ## Nasıl çalışırım
 
-- **Çıktıyı oku.** Yeşil tik kanıt değildir; basılan sayıdır.
-- **Optimize etmeden önce ölç.** Zamanın nereye gittiğine dair tahminim sık sık yanılır.
-- **Az bağımlılık iyi bir şey.** Her biri yazmadığın, düzeltemediğin ve yıllar sonra hâlâ
-  debug ettiğin koddur.
+- **Çıktıyı oku.** Yeşil tik kanıt değildir; yazdırılan sayıdır.
+- **Optimize etmeden önce ölç.** Zamanın nereye gittiğine dair tahminim yeterince sık yanılır.
+- **Az bağımlılık iyidir.** Her biri yazmadığın, düzeltemediğin ve yıllar sonra hâlâ hata
+  ayıkladığın koddur.
 - **"Benim makinemde çalışıyor" bir iddia değil, bir özürdür.**
 
-## Şu sıralar
+## Şimdi
 
-- `bf16` ve gradient checkpointing — aynı 12 GB kartta ~400M model.
-- Sıfırdan bir Türkçe dil modeli, tarayıcı demosuyla.
-- Yazdığımdan çok kaynak kodu okuyorum.
+- `bf16` ve gradient checkpointing — aynı 12 GB'lık kartta ~400M model.
+- Sıfırdan Türkçe dil modeli, tarayıcı demosuyla.
+- Yazdığımdan çok kaynak kod okuyorum.
 
-## Başka yerde
+---
 
-📍 İzmir, Türkiye — sosyal medyada yokum. Ulaşmak istersen bir issue aç; okurum.
+<p align="center">
+  <a href="HAKKIMDA.md">Bu sayfanın uzun hâli</a> ·
+  <a href="https://github.com/Edipcm-hash?tab=repositories">Tüm depolar</a> ·
+  <a href="https://github.com/Edipcm-hash/Edipcm-hash/issues">Bir şey söyle</a>
+</p>
