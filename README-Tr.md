@@ -3,7 +3,7 @@
 </div>
 
 <p align="center">
-  <b>Türkçe</b> · <a href="README.md">English</a> · <a href="HAKKIMDA.md">uzun anlatım</a>
+  <b>Türkçe</b> · <a href="README.md">English</a>
 </p>
 
 <h3 align="center">Bağımlı olduğum katmanları kendim yazıyorum — soketten yukarı.</h3>
@@ -17,7 +17,7 @@ bağımlılıkla, ölçülmüş sayılarla, kaynağını okuyamadığım bir kat
 hepsi benim — tel formatından pencereye kadar.
 
 <div align="center">
-  <img src="assets/terminal.gif" alt="terminal: cargo tree, cable.exe --selftest, cargo test" width="620">
+  <img src="assets/terminal.gif" alt="terminal: cargo tree, cable.exe --selftest, cable.exe --egress-test" width="100%">
 </div>
 
 ---
@@ -132,7 +132,6 @@ hepsi benim — tel formatından pencereye kadar.
 ---
 
 <p align="center">
-  <a href="HAKKIMDA.md">Bu sayfanın uzun hâli</a> ·
   <a href="https://github.com/Edipcm-hash?tab=repositories">Tüm depolar</a> ·
   <a href="https://github.com/Edipcm-hash/Edipcm-hash/issues">Bir şey söyle</a>
 </p>

@@ -115,69 +115,103 @@ def make_hero(out_path, language):
 
 # --------------------------------------------------------------------------- terminal GIF
 
-TERMINAL_SCRIPT = [
-    ("$", "cargo tree", ["stonefish_ai v1.0.0"]),
-    ("$", "cable.exe --selftest", ["76/76 passed"]),
-    ("$", "cargo test", ["75 passed"]),
+TERMINAL_SESSION = [
+    ("~/stonefish", "cargo tree",
+     [("stonefish_ai v1.0.0", "plain")]),
+    ("~/cable-engine", "cable.exe --selftest",
+     [("sonuç: 76/76 geçti", "green")]),
+    ("~/cable-engine", "cable.exe --egress-test socks5://127.0.0.1:1080 --target 127.0.0.1:9001",
+     [("çıkış : socks5 127.0.0.1:1080", "plain"),
+      ("hedef : 127.0.0.1:9001", "plain"),
+      ("  21 ms · 45 bayt yankı", "dim"),
+      ("sonuç : 2/2", "green")]),
 ]
+
+TERMINAL_COLOURS = {
+    "dir": (88, 166, 255),
+    "prompt": (63, 185, 80),
+    "cmd": (230, 237, 243),
+    "plain": (201, 209, 217),
+    "dim": (139, 148, 158),
+    "green": (63, 185, 80),
+}
+
+
+def _terminal_frame(width, height, lines, cursor):
+    """lines: (kind, text) pairs; cursor draws a block at the end of the last command."""
+    image = aurora(width, height, 0.0, [(8, 40, 80), (40, 18, 60), (0, 40, 44)])
+    draw = ImageDraw.Draw(image)
+
+    left, top, right, bottom = 22, 18, width - 22, height - 18
+    draw.rounded_rectangle([left + 4, top + 6, right + 4, bottom + 6], radius=16, fill=(4, 7, 12))
+    draw.rounded_rectangle([left, top, right, bottom], radius=16, fill=(13, 17, 23),
+                           outline=(48, 54, 61), width=2)
+
+    bar = 40
+    draw.rounded_rectangle([left + 1, top + 1, right - 1, top + bar], radius=15, fill=(22, 27, 34))
+    draw.rectangle([left + 1, top + bar - 12, right - 1, top + bar], fill=(22, 27, 34))
+    for index, colour in enumerate(((248, 81, 73), (210, 153, 34), (63, 185, 80))):
+        cx = left + 28 + index * 22
+        draw.ellipse([cx - 6, top + bar // 2 - 6, cx + 6, top + bar // 2 + 6], fill=colour)
+
+    title_font = font(SEGOE, 15)
+    draw.text(((left + right) // 2, top + bar // 2), "edip@izmir  —  stonefish · cable-engine",
+              font=title_font, fill=(139, 148, 158), anchor="mm")
+
+    body = font(CONSOLA, 20)
+    body_bold = font(CONSOLA_BOLD, 20)
+    line_height = 29
+    x = left + 28
+    y = top + bar + 16
+
+    for index, (kind, text) in enumerate(lines):
+        if kind == "dir":
+            draw.text((x, y), text, font=body_bold, fill=TERMINAL_COLOURS["dir"])
+        elif kind == "cmd":
+            draw.text((x, y), "$ ", font=body_bold, fill=TERMINAL_COLOURS["prompt"])
+            prefix = draw.textlength("$ ", font=body_bold)
+            draw.text((x + prefix, y), text, font=body_bold, fill=TERMINAL_COLOURS["cmd"])
+            if cursor and index == len(lines) - 1:
+                cx = x + prefix + draw.textlength(text, font=body_bold) + 3
+                draw.rectangle([cx, y + 3, cx + 11, y + 23], fill=(88, 166, 255))
+        else:
+            draw.text((x + 2, y), text, font=body, fill=TERMINAL_COLOURS.get(kind, (201, 209, 217)))
+        y += line_height
+
+    return image
 
 
 def make_terminal(out_path):
-    width, height = 760, 360
-    bar = 34
-    bg = (13, 17, 23)
+    width, height = 1120, 520
     frames = []
 
-    lines_regular = font(CONSOLA, 21)
-    lines_bold = font(CONSOLA_BOLD, 21)
-    title_font = font(SEGOE, 15)
+    def emit(lines, cursor=True):
+        frames.append(_terminal_frame(width, height, lines, cursor))
 
-    history = []  # completed lines (text, colour)
-    for prompt, command, outputs in TERMINAL_SCRIPT:
+    lines = []
+    for path, command, outputs in TERMINAL_SESSION:
+        lines.append(("dir", path))
         for count in range(1, len(command) + 1):
-            frames.append(render_terminal(width, height, bar, bg, title_font, lines_regular,
-                                          lines_bold, history, prompt, command[:count], True))
-        for _ in range(6):
-            frames.append(render_terminal(width, height, bar, bg, title_font, lines_regular,
-                                          lines_bold, history, prompt, command, True))
-        history.append((prompt + " " + command, (201, 209, 217)))
-        for output in outputs:
-            history.append((output, (63, 185, 80)))
-            for _ in range(8):
-                frames.append(render_terminal(width, height, bar, bg, title_font, lines_regular,
-                                              lines_bold, history, None, "", False))
-    for _ in range(10):
-        frames.append(render_terminal(width, height, bar, bg, title_font, lines_regular,
-                                      lines_bold, history, None, "", False))
+            emit(lines + [("cmd", command[:count])], True)
+        for _ in range(3):
+            emit(lines + [("cmd", command)], True)
+        lines.append(("cmd", command))
+        for text, style in outputs:
+            lines.append((style, text))
+            for _ in range(6):
+                emit(lines + [("cmd", "")], True)
+        for _ in range(3):
+            emit(lines + [("cmd", "")], True)
 
-    palette_frames = [frame.convert("P", palette=Image.ADAPTIVE, colors=64) for frame in frames]
-    palette_frames[0].save(out_path, save_all=True, append_images=palette_frames[1:],
-                           duration=90, loop=0, optimize=True, disposal=2)
+    lines.append(("dir", "~/cable-engine"))
+    for index in range(16):
+        emit(lines + [("cmd", "")], index % 4 < 2)
+
+    master = frames[0].quantize(colors=128, method=Image.Quantize.MEDIANCUT)
+    paletted = [frame.quantize(palette=master, dither=Image.Dither.NONE) for frame in frames]
+    paletted[0].save(out_path, save_all=True, append_images=paletted[1:], duration=90, loop=0,
+                     optimize=True, disposal=1)
     print(out_path, os.path.getsize(out_path) // 1024, "KB", len(frames), "frames")
-
-
-def render_terminal(width, height, bar, bg, title_font, regular, bold, history, prompt, typed, cursor):
-    image = Image.new("RGB", (width, height), bg)
-    draw = ImageDraw.Draw(image)
-    draw.rounded_rectangle([0, 0, width - 1, height - 1], radius=12, outline=(48, 54, 61), width=2)
-    draw.rectangle([1, 1, width - 2, bar], fill=(22, 27, 34))
-    for index, colour in enumerate(((248, 81, 73), (210, 153, 34), (63, 185, 80))):
-        cx = 20 + index * 20
-        draw.ellipse([cx, bar // 2 - 5, cx + 10, bar // 2 + 5], fill=colour)
-    draw.text((width // 2, bar // 2), "edip@izmir  —  cargo & cable", font=title_font,
-              fill=(139, 148, 158), anchor="mm")
-
-    y = bar + 22
-    step = 30
-    for text, colour in history:
-        draw.text((24, y), text, font=regular, fill=colour)
-        y += step
-    if prompt is not None:
-        draw.text((24, y), prompt + " " + typed, font=bold, fill=(201, 209, 217))
-        if cursor:
-            cx = 24 + int(draw.textlength(prompt + " " + typed, font=bold)) + 4
-            draw.rectangle([cx, y + 2, cx + 10, y + 22], fill=(88, 166, 255))
-    return image
 
 
 # --------------------------------------------------------------------------- project cards

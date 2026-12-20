@@ -3,7 +3,7 @@
 </div>
 
 <p align="center">
-  <b>English</b> · <a href="README-Tr.md">Türkçe</a> · <a href="ABOUT.md">the long version</a>
+  <b>English</b> · <a href="README-Tr.md">Türkçe</a>
 </p>
 
 <h3 align="center">I build the layers I depend on — from the socket up.</h3>
@@ -17,7 +17,7 @@ dependencies, measured numbers, no layer I can't read. Everything below is mine 
 format up to the window.
 
 <div align="center">
-  <img src="assets/terminal.gif" alt="terminal: cargo tree, cable.exe --selftest, cargo test" width="620">
+  <img src="assets/terminal.gif" alt="terminal: cargo tree, cable.exe --selftest, cable.exe --egress-test" width="100%">
 </div>
 
 ---
@@ -131,7 +131,6 @@ format up to the window.
 ---
 
 <p align="center">
-  <a href="ABOUT.md">The long version of this page</a> ·
   <a href="https://github.com/Edipcm-hash?tab=repositories">All repositories</a> ·
   <a href="https://github.com/Edipcm-hash/Edipcm-hash/issues">Say something</a>
 </p>
